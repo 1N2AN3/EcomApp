@@ -15,7 +15,7 @@ const SignUp = () => {
     const addHandler=()=>{
         axios.post("http://localhost:3005/add",user)
         .then((res)=>{
-            alert(res.data)
+            alert("Signup Complete")
         })
     
     }
@@ -24,10 +24,10 @@ const SignUp = () => {
   return (
     <div>
          <h1>Sign Up</h1>
-                <TextField label="Username" variant="outlined"  onChange={inputhandler}/><br /><br />
-                <TextField label="E-Mail Id" variant="outlined" onChange={inputhandler}/><br /><br />
-                <TextField label="Password" variant="outlined"  onChange={inputhandler}/><br /><br />
-                <TextField label="Confirm Password" variant="outlined" onChange={inputhandler}/><br />
+                <TextField label="Username" variant="outlined" name='Username' value={user.Username} onChange={inputhandler}/><br /><br />
+                <TextField label="E-Mail Id" variant="outlined" name='Email' value={user.Email} onChange={inputhandler}/><br /><br />
+                <TextField label="Password" variant="outlined" name='Password' value={user.Password} onChange={inputhandler}/><br /><br />
+                <TextField label="Confirm Password" variant="outlined" name='ConfirmPassword' value={user.ConfirmPassword} onChange={inputhandler}/><br />
                 <Link to={'/'}><h4>Already Signed in !!! </h4></Link>
                 <Link to={'/product'}><Button variant='contained' onClick={addHandler}>Enter</Button></Link>
     </div>
