@@ -2,6 +2,7 @@
 const express=require("express")
 require("./connection")
 var userModel=require("./model/user")
+var productModel=require("./model/product")
 var cors = require('cors')
 
 //initialising
@@ -19,10 +20,46 @@ app.get('/trial', (req, res) => {
 })
 
 
-//add api
+//User api
 app.post("/add",async(req, res)=>{
     await userModel(req.body).save()
     res.send("Data Added")
+})
+
+app.get("/view",async(req, res)=>{
+    var newdata=await userModel.find()
+    res.send(newdata)
+})
+
+app.delete("/remove/:id",async(req, res)=>{
+    await userModel.findByIdAndDelete(req.params.id)
+    res.send("Data Deleted")
+})
+
+app.put("/update/:id",async(req, res)=>{
+    await userModel.findByIdAndUpdate(req.params.id,req.body)
+    res.send("data updated")
+})
+
+//prouct api
+app.post("/addpd",async(req, res)=>{
+    await productModel(req.body).save()
+    res.send("Data Added")
+})
+
+app.get("/viewpd",async(req, res)=>{
+    var newdata=await productModel.find()
+    res.send(newdata)
+})
+
+app.delete("/removepd/:id",async(req, res)=>{
+    await productModel.findByIdAndDelete(req.params.id)
+    res.send("Data Deleted")
+})
+
+app.put("/updatepd/:id",async(req, res)=>{
+    await product.findByIdAndUpdate(req.params.id,req.body)
+    res.send("data updated")
 })
 
 //port setting
