@@ -22,14 +22,15 @@ const SignUp = () => {
 
 
   return (
-    <div>
+    <div ><form method="post">
          <h1>Sign Up</h1>
                 <TextField label="Username" variant="outlined" name='Username' value={user.Username} onChange={inputhandler}/><br /><br />
                 <TextField label="E-Mail Id" variant="outlined" name='Email' value={user.Email} onChange={inputhandler}/><br /><br />
                 <TextField label="Password" variant="outlined" name='Password' value={user.Password} onChange={inputhandler}/><br /><br />
                 <TextField label="Confirm Password" variant="outlined" name='ConfirmPassword' value={user.ConfirmPassword} onChange={inputhandler}/><br />
-                <Link to={'/'}><h4>Already Signed in !!! </h4></Link>
-                <Link to={'/product'}><Button variant='contained' onClick={addHandler}>Enter</Button></Link>
+                <Link to={'/'}><h4>Already Signed in !!!<br/>Login </h4></Link>
+                <Link to={'/'}><Button variant='contained' onClick={addHandler}>Enter</Button></Link>
+    </form>
     </div>
   )
 }

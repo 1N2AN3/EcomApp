@@ -21,9 +21,9 @@ const Product = () => {
       {product.map((val)=>{
           return(
             <Grid item xs={12} sm={6} md={4} >
-        <Card sx={{ maxWidth: 345 }}>
+        <Card sx={{ maxWidth: 300 }}>
       <CardMedia
-        sx={{ height: 140 }}
+        sx={{ height: 250 }}
         image={val.image}
         title="Product page"
       />
@@ -37,7 +37,7 @@ const Product = () => {
       </CardContent>
       <CardActions>
         <Button size="large">Add to Cart</Button>
-        <Button size="small">Learn More</Button>
+        <Button size="large">Learn More</Button>
       </CardActions>
     </Card>
     </Grid>
