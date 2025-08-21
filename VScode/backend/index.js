@@ -3,6 +3,7 @@ const express=require("express")
 require("./connection")
 var userModel=require("./model/user")
 var productModel=require("./model/product")
+var cartModel=require("./model/cart")
 var cors = require('cors')
 
 //initialising
@@ -58,9 +59,31 @@ app.delete("/removepd/:id",async(req, res)=>{
 })
 
 app.put("/updatepd/:id",async(req, res)=>{
-    await product.findByIdAndUpdate(req.params.id,req.body)
+    await productModel.findByIdAndUpdate(req.params.id,req.body)
     res.send("data updated")
 })
+
+//cart api
+app.post("/add/cart",async(req, res)=>{
+    await cartModel(req.body).save()
+    res.send("Data Added")
+})
+
+app.get("/view/cart",async(req, res)=>{
+    var newdata=await cartModel.find()
+    res.send(newdata)
+})
+
+app.delete("/remove/cart/:id",async(req, res)=>{
+    await cartModel.findByIdAndDelete(req.params.id)
+    res.send("Data Deleted")
+})
+
+app.put("/update/cart/:id",async(req, res)=>{
+    await cartModel.findByIdAndUpdate(req.params.id,req.body)
+    res.send("data updated")
+})
+
 
 //port setting
 app.listen(3005,()=>{

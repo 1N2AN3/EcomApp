@@ -6,11 +6,21 @@ import axios from 'axios'
 
 const Product = () => {
     var[product,setproduct]=useState([])
-    axios.get("https://fakestoreapi.com/products")
+    axios.get("http://localhost:3005/viewpd")
     .then((res)=>{
         console.log(res.data)
         setproduct(res.data)
     })
+
+       
+
+    const addHandler=()=>{
+        axios.post("http://localhost:3005/add/cart",product)
+        .then((res)=>{
+            alert("Added to cart ")
+        })
+    
+    }
     
   return (
     
@@ -20,27 +30,28 @@ const Product = () => {
       <Grid container spacing={2}>
       {product.map((val)=>{
           return(
-            <Grid item xs={12} sm={6} md={4} >
+            
+            <Grid key={val.id} item xs={12} sm={6} md={4} >
         <Card sx={{ maxWidth: 300 }}>
       <CardMedia
-        sx={{ height: 250 }}
-        image={val.image}
+        sx={{ height: 300 }}
+        image={val.Image}
         title="Product page"
       />
       <CardContent>
         <Typography gutterBottom variant="h5" component="div">
-            {val.title}
+            {val.Productname}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-         {val.description}
+         {val.Description}
         </Typography>
       </CardContent>
       <CardActions>
-        <Button size="large">Add to Cart</Button>
-        <Button size="large">Learn More</Button>
+        <Button size="large" onClick={addHandler} >Add to Cart</Button>
       </CardActions>
     </Card>
     </Grid>
+    
         )
       })}
       </Grid>
