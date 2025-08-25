@@ -12,11 +12,16 @@ const Product = () => {
         setproduct(res.data)
     })
 
-       
+        const[enter,setEnter]=useState({Productname2:"",Description2:"",Price2:"",Image2:""})
+        const inputhandler=(e)=>{
+        setEnter({...enter,[e.target.name]:e.target.value})
+        console.log(enter)
 
     const addHandler=()=>{
-        axios.post("http://localhost:3005/add/cart",product)
+        axios.post("http://localhost:3005/add/cart",enter)
         .then((res)=>{
+          console.log(res.data)
+        setEnter(res.data)
             alert("Added to cart ")
         })
     
@@ -36,11 +41,15 @@ const Product = () => {
       <CardMedia
         sx={{ height: 300 }}
         image={val.Image}
+         value={enter.Image2}
+        onChange={inputhandler}
         title="Product page"
       />
       <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
+        <Typography gutterBottom variant="h5" component="div" value={enter.Productname2}
+        onChange={inputhandler}>
             {val.Productname}
+            
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
          {val.Description}
@@ -59,6 +68,7 @@ const Product = () => {
         
     </div>
   )
+}
 }
 
 export default Product

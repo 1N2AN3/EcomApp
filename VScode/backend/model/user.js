@@ -5,7 +5,8 @@ var schema=mongoose.Schema({
     Email:String,
     Password:String,
     ConfirmPassword:String,
+    userType: { type: String, enum: ["admin", "user"],default: "user" },
 })
 
-var ecomApp=mongoose.model("ecomapp",schema)
-module.exports=ecomApp
+var user=mongoose.model("user",schema)
+module.exports=user

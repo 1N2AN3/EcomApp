@@ -13,19 +13,41 @@ app.use(express.json())
 app.use(cors())
 
 
-app.get('/', (req, res) => {
-  res.send('Hello World')
+// login
+app.post("/login", async (req, res) => {
+  try {
+    var user = await userModel.findOne({ Email: req.body.Email });
+    if (!user) {
+      return res.send({message:"User not found"});
+    }
+    if (user.Password === req.body.password) {
+       return res.send({
+        message: "Logged in successfully",
+        userType: user.userType,
+        name: user.Username,       
+        email: user.Email,     
+        userId: user._id
+      });
+    } else {
+      return res.send({message:"Invalid credentials"});
+    }
+  } catch (error) {
+    console.log(error);
+    return res.send({message:"An error occurred"});
+  }
 })
-app.get('/trial', (req, res) => {
-  res.send('Its a trial page')
-})
-
 
 //User api
-app.post("/add",async(req, res)=>{
-    await userModel(req.body).save()
-    res.send("Data Added")
-})
+// to create signup data
+app.post("/signup", async (req, res) => {
+  try {
+    await userModel(req.body).save();
+    res.send({message:"Signed up successful!!"});
+  } catch (error) {
+    console.log(error);
+  }
+});
+
 
 app.get("/view",async(req, res)=>{
     var newdata=await userModel.find()

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import UserNavBar from './UserNavBar'
 import axios from 'axios'
 import { Button, Card, CardActions, CardContent, CardMedia, Grid, Typography } from '@mui/material'
-import Product from './Product'
+
 
 const Cart = () => {
    var[cartpd,setcartpd]=useState([])

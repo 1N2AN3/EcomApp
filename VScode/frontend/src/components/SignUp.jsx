@@ -1,21 +1,25 @@
 import { Button, TextField } from '@mui/material'
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
 const SignUp = () => {
 
-        var[user,setUser]=useState({Username:"",Email:"",Password:"",ConfirmPassword:""})
+        const[enter,setEnter]=useState({Username:"",Email:"",Password:"",ConfirmPassword:""})
 
-    const inputhandler=(e)=>{
-        setUser({...user,[e.target.name]:e.target.value})
-        console.log(user)
+        const navigate = useNavigate()
+
+        const inputhandler=(e)=>{
+        setEnter({...enter,[e.target.name]:e.target.value})
+        console.log(enter)
     }
 
     const addHandler=()=>{
-        axios.post("http://localhost:3005/add",user)
+        axios.post("http://localhost:3005/signup",enter)
         .then((res)=>{
-            alert("Signup Complete")
+            alert(res.data.message)
+            console.log(res.data.message)
+            navigate("/")
         })
     
     }
@@ -24,12 +28,12 @@ const SignUp = () => {
   return (
     <div ><form method="post">
          <h1>Sign Up</h1>
-                <TextField label="Username" variant="outlined" name='Username' value={user.Username} onChange={inputhandler}/><br /><br />
-                <TextField label="E-Mail Id" variant="outlined" name='Email' value={user.Email} onChange={inputhandler}/><br /><br />
-                <TextField label="Password" variant="outlined" name='Password' value={user.Password} onChange={inputhandler}/><br /><br />
-                <TextField label="Confirm Password" variant="outlined" name='ConfirmPassword' value={user.ConfirmPassword} onChange={inputhandler}/><br />
+                <TextField label="Username" variant="outlined" name='Username' value={enter.Username} onChange={inputhandler}/><br /><br />
+                <TextField label="E-Mail Id" variant="outlined" name='Email' value={enter.Email} onChange={inputhandler}/><br /><br />
+                <TextField label="Password" type='password' variant="outlined" name='Password' value={enter.Password} onChange={inputhandler}/><br /><br />
+                <TextField label="Confirm Password" type='password' variant="outlined" name='ConfirmPassword' value={enter.ConfirmPassword} onChange={inputhandler}/><br />
                 <Link to={'/'}><h4>Already Signed in !!!<br/>Login </h4></Link>
-                <Link to={'/'}><Button variant='contained' onClick={addHandler}>Enter</Button></Link>
+                <Button variant='contained' onClick={addHandler}>Enter</Button>
     </form>
     </div>
   )
