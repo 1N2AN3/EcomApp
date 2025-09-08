@@ -1,6 +1,3 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 import { Route, Routes } from 'react-router-dom'
 import Login from './components/Login'
@@ -10,11 +7,11 @@ import Cart from './components/Cart'
 import Payment from './components/Payment'
 import SignUp from './components/SignUp'
 import Admin from './components/Admin'
+import AddProduct from './components/AddProduct'
 
 
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
@@ -26,7 +23,7 @@ function App() {
       <Route path='/profile' element={<Profile />} />
       <Route path='/admin' element={<Admin />} />
       <Route path='/signup' element={<SignUp />} />
-      
+      <Route path='/admin/addnewproduct' element={<AddProduct />} />
       
     </Routes>
       

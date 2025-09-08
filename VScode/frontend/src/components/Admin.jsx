@@ -37,10 +37,11 @@ const Admin = () => {
         title="Product page"
       />
       <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
+        <Typography gutterBottom variant="h5" component="div"
+        value={enter.Productname2}
+        onChange={inputhandler}>
             {val.Productname}
-            value={enter.Productname2}
-        onChange={inputhandler}
+            
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
          {val.Description}

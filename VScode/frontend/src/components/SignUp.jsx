@@ -1,7 +1,8 @@
-import { Button, TextField } from '@mui/material'
+import { Box, Button, Paper, TextField } from '@mui/material'
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
+import '../App.css'
 
 const SignUp = () => {
 
@@ -21,12 +22,17 @@ const SignUp = () => {
             console.log(res.data.message)
             navigate("/")
         })
+        .catch((err)=>{
+          console.log("SignUp Error : ",err)
+          alert("Connect to Network")
+        })
+
     
     }
 
 
   return (
-    <div ><form method="post">
+    <div><form method="post">
          <h1>Sign Up</h1>
                 <TextField label="Username" variant="outlined" name='Username' value={enter.Username} onChange={inputhandler}/><br /><br />
                 <TextField label="E-Mail Id" variant="outlined" name='Email' value={enter.Email} onChange={inputhandler}/><br /><br />
@@ -34,7 +40,8 @@ const SignUp = () => {
                 <TextField label="Confirm Password" type='password' variant="outlined" name='ConfirmPassword' value={enter.ConfirmPassword} onChange={inputhandler}/><br />
                 <Link to={'/'}><h4>Already Signed in !!!<br/>Login </h4></Link>
                 <Button variant='contained' onClick={addHandler}>Enter</Button>
-    </form>
+    
+     </form>
     </div>
   )
 }

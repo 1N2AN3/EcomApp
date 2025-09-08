@@ -16,7 +16,7 @@ app.use(cors())
 // login
 app.post("/login", async (req, res) => {
   try {
-    var user = await userModel.findOne({ Email: req.body.Email });
+    var user = await userModel.findOne({ Email: req.body.Email })
     if (!user) {
       return res.send({message:"User not found"});
     }
@@ -54,18 +54,13 @@ app.get("/view",async(req, res)=>{
     res.send(newdata)
 })
 
-app.delete("/remove/:id",async(req, res)=>{
-    await userModel.findByIdAndDelete(req.params.id)
-    res.send("Data Deleted")
-})
-
 app.put("/update/:id",async(req, res)=>{
     await userModel.findByIdAndUpdate(req.params.id,req.body)
     res.send("data updated")
 })
 
 //prouct api
-app.post("/addpd",async(req, res)=>{
+app.post("/",async(req, res)=>{
     await productModel(req.body).save()
     res.send("Data Added")
 })

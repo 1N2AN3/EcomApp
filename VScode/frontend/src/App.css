@@ -70,20 +70,7 @@
   animation: pulse 2s infinite;
 }
 
-.username {
-            font-size: 2.5em;
-            font-weight: 700;
-            color: #333;
-            margin-bottom: 10px;
-            letter-spacing: -1px;
-        }
 
-.user-handle {
-            font-size: 1.2em;
-            color: #667eea;
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
 .badge {
             display: inline-block;
             background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);

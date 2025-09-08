@@ -6,7 +6,8 @@ var schema=mongoose.Schema({
     Password:String,
     ConfirmPassword:String,
     userType: { type: String, enum: ["admin", "user"],default: "user" },
-})
+}
+)
 
 var user=mongoose.model("user",schema)
 module.exports=user

@@ -1,4 +1,4 @@
-import { Button, TextField, Typography } from '@mui/material'
+import { Box, Button, Paper, TextField, Typography } from '@mui/material'
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -33,14 +33,15 @@ const Login = () => {
         }
       })
       .catch((err) => {
-        console.log("Login error:", err)
-        alert("An error occurred during login")
+        console.log("Connect to Network:", err)
+        alert("Connect to Network")
       })
   }
   
   return (
-    <div>
-      <Typography variant='h4'>Login</Typography><br />
+    <div  >
+      
+      <Typography variant='h4'>LOGIN</Typography>
       <TextField
         variant='outlined'
         label="Email"
@@ -54,11 +55,12 @@ const Login = () => {
         label="Password"
         name="password"
         type="password"
-        value={input.Password}
+        value={input.password}
         onChange={inputHandler}
       /><br /><br />
-        <Link to={'/signup'}><h4>Not Signed in ??? </h4></Link>
+        <Link to={'/signup'}><h4>Not Signed in ??? </h4></Link><br/>
       <Button variant='contained' onClick={loginHandler}>Login</Button>
+     
     </div>
   )
 }

@@ -1,4 +1,6 @@
+import { AppBar, Button, Toolbar } from '@mui/material'
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const AdminNvBr = () => {
   return (
@@ -6,8 +8,8 @@ const AdminNvBr = () => {
             <Toolbar>
                 <h3>Flibcard</h3>&nbsp;&nbsp;
                 <Link to={'/admin'}><Button variant='contained'>Products</Button></Link>&nbsp;&nbsp;
-                <Link to={'/cart'}><Button variant='contained'>ADD PRODUCT</Button></Link>&nbsp;&nbsp;
-                <Link to={'/profile'}><Button variant='contained'></Button></Link>&nbsp;&nbsp;
+                <Link to={'/admin/addnewproduct'}><Button variant='contained'>ADD PRODUCT</Button></Link>&nbsp;&nbsp;
+                <Link to={''}><Button variant='contained'></Button></Link>&nbsp;&nbsp;
                 
                 <Link to={'/'}><Button  variant='contained'color='error'>LOG OUT</Button></Link>&nbsp;&nbsp;
             </Toolbar>

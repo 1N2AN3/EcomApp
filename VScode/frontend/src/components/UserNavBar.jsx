@@ -14,7 +14,12 @@ const UserNavBar = () => {
                 <Link to={'/cart'}><Button variant='contained'>Cart</Button></Link>&nbsp;&nbsp;
                 <Link to={'/profile'}><Button variant='contained'>Profile</Button></Link>&nbsp;&nbsp;
                 
-                <Link to={'/'}><Button  variant='contained'color='error'>LOG OUT</Button></Link>&nbsp;&nbsp;
+               <Button
+                onClick={() => {
+          localStorage.clear()
+          window.location.href = "/"
+                       }}
+                  variant='contained'color='error'>LOG OUT</Button>&nbsp;&nbsp;
             </Toolbar>
         </AppBar>
     </div>

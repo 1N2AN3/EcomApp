@@ -1,42 +1,40 @@
 import React, { useState } from 'react'
 import UserNavBar from './UserNavBar'
-import { Link } from 'react-router-dom'
-import { Button, Card, CardContent, CardMedia, Grid, CardActions, Typography } from '@mui/material'
 import axios from 'axios'
+import { Button, Card, CardContent, CardMedia, Grid, CardActions, Typography } from '@mui/material'
+import { red } from '@mui/material/colors'
 
 const Product = () => {
-    var[product,setproduct]=useState([])
+  var[product,setproduct]=useState([])
     axios.get("http://localhost:3005/viewpd")
     .then((res)=>{
         console.log(res.data)
         setproduct(res.data)
     })
 
-        const[enter,setEnter]=useState({Productname2:"",Description2:"",Price2:"",Image2:""})
+    const[enter,setEnter]=useState({Productname2:"",Description2:"",Price2:"",Image2:""})
         const inputhandler=(e)=>{
         setEnter({...enter,[e.target.name]:e.target.value})
         console.log(enter)
-
-    const addHandler=()=>{
+        }
+          const addHandler=()=>{
         axios.post("http://localhost:3005/add/cart",enter)
         .then((res)=>{
           console.log(res.data)
         setEnter(res.data)
             alert("Added to cart ")
         })
-    
     }
-    
+
   return (
-    
     <div>
-        <UserNavBar/>
-        <div><br /><br /><br />
+      <UserNavBar/>
+      <div><br /><br /><br />
       <Grid container spacing={2}>
       {product.map((val)=>{
           return(
             
-            <Grid key={val.id} item xs={12} sm={6} md={4} >
+            <Grid key={val._id}  >
         <Card sx={{ maxWidth: 300 }}>
       <CardMedia
         sx={{ height: 300 }}
@@ -53,6 +51,9 @@ const Product = () => {
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
          {val.Description}
+        </Typography><br/>
+        <Typography sx={{color:'red',fontWeight:600}}>
+          PRICE : ₹ {val.Price}
         </Typography>
       </CardContent>
       <CardActions>
@@ -65,10 +66,8 @@ const Product = () => {
       })}
       </Grid>
     </div>
-        
     </div>
   )
-}
 }
 
 export default Product
