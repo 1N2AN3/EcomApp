@@ -14,7 +14,7 @@ const Cart = () => {
 
 
       const delValue=(id)=>{
-        axios.delete("http://localhost:3005/remove/"+ id)
+        axios.delete("http://localhost:3005/remove/cart/"+ id)
         .then((res)=>{
             alert(res.data)
             window.location.reload()
@@ -24,11 +24,11 @@ const Cart = () => {
   return (
     <div>
       <UserNavBar/>
-      <Grid container spacing={2}>
+      <Grid  container spacing={2}>
       {cartpd.map((val)=>{
           return(
             
-            <Grid >
+            <Grid key={val._id}>
         <Card sx={{ maxWidth: 300 }}>
       <CardMedia
         sx={{ height: 300 }}

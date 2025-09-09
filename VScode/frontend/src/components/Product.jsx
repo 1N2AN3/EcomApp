@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import UserNavBar from './UserNavBar'
 import axios from 'axios'
 import { Button, Card, CardContent, CardMedia, Grid, CardActions, Typography } from '@mui/material'
-import { red } from '@mui/material/colors'
+
 
 const Product = () => {
   var[product,setproduct]=useState([])
@@ -12,7 +12,8 @@ const Product = () => {
         setproduct(res.data)
     })
 
-    const[enter,setEnter]=useState({Productname2:"",Description2:"",Price2:"",Image2:""})
+    const[enter,setEnter]=useState({productname:"",description:"",price:"",image:""})
+
         const inputhandler=(e)=>{
         setEnter({...enter,[e.target.name]:e.target.value})
         console.log(enter)
@@ -20,8 +21,8 @@ const Product = () => {
           const addHandler=()=>{
         axios.post("http://localhost:3005/add/cart",enter)
         .then((res)=>{
+          console.log(enter)
           console.log(res.data)
-        setEnter(res.data)
             alert("Added to cart ")
         })
     }
@@ -38,22 +39,23 @@ const Product = () => {
         <Card sx={{ maxWidth: 300 }}>
       <CardMedia
         sx={{ height: 300 }}
-        image={val.Image}
-         value={enter.Image2}
+        image={val.image}
+        name='image'
+        value={enter.image}
         onChange={inputhandler}
         title="Product page"
       />
       <CardContent>
-        <Typography gutterBottom variant="h5" component="div" value={enter.Productname2}
+        <Typography gutterBottom variant="h5" component="div" name='productname' value={enter.productname}
         onChange={inputhandler}>
-            {val.Productname}
+            {val.productname}
             
         </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-         {val.Description}
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}name='description' value={enter.description} onChange={inputhandler}>
+         {val.description}
         </Typography><br/>
-        <Typography sx={{color:'red',fontWeight:600}}>
-          PRICE : ₹ {val.Price}
+        <Typography sx={{color:'red',fontWeight:600}} name='price' value={enter.price} onChange={inputhandler}>
+          PRICE : ₹ {val.price}
         </Typography>
       </CardContent>
       <CardActions>

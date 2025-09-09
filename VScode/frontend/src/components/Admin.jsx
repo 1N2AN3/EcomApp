@@ -27,12 +27,12 @@ const Admin = () => {
       {product.map((val)=>{
           return(
             
-            <Grid key={val.id} item xs={12} sm={6} md={4} >
+            <Grid key={val._id}  >
         <Card sx={{ maxWidth: 300 }}>
       <CardMedia
         sx={{ height: 300 }}
-        image={val.Image}
-         value={enter.Image2}
+        image={val.image}
+        value={enter.Image2}
         onChange={inputhandler}
         title="Product page"
       />
@@ -40,11 +40,11 @@ const Admin = () => {
         <Typography gutterBottom variant="h5" component="div"
         value={enter.Productname2}
         onChange={inputhandler}>
-            {val.Productname}
+            {val.productname}
             
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-         {val.Description}
+         {val.description}
         </Typography>
       </CardContent>
       

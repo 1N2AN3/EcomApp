@@ -1,10 +1,10 @@
 const mongoose = require('mongoose')
 
 var schema=mongoose.Schema({
-    Productname:String,
-    Description:String,
-    Price:Number,
-    Image:String
+    productname:String,
+    description:String,
+    price:Number,
+    image:String
 })
 
 var cartSpace=mongoose.model("cart",schema)

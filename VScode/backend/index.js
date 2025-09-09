@@ -60,7 +60,7 @@ app.put("/update/:id",async(req, res)=>{
 })
 
 //prouct api
-app.post("/",async(req, res)=>{
+app.post("/addpd",async(req, res)=>{
     await productModel(req.body).save()
     res.send("Data Added")
 })

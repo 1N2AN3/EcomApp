@@ -5,16 +5,16 @@ import Product from './Product'
 import axios from 'axios'
 
 const AddProduct = () => {
-  const[product,setProduct]=useState({Productname:"",Description:"",Price:"",Image:""})
+  const[product,setProduct]=useState({productname:"",description:"",price:"",image:""})
   const inputHandler=(e)=>{
       setProduct({...product,[e.target.name]:e.target.value})
       console.log(product)
   }
   const addHandler=()=>{
-    axios.post("http://localhost:3005/addpd")
-    .then((res)=>{
-      alert(res.data.message)
-      console.log(res.data.message)
+        axios.post("http://localhost:3005/addpd",product)
+        .then((res)=>{
+            alert(res.data)
+            console.log(res.data)
     })
     .catch((err)=>{
       console.log("SignUp Error : ",err)
@@ -31,35 +31,35 @@ const AddProduct = () => {
         
         <TextField
         variant='outlined'
-        name='Productname'
+        name='productname'
         label='Product Name'
         onChange={inputHandler}
-        value={product.Productname}
+        value={product.productname}
         />
         <br/><br/>
         <TextField
         variant='outlined'
-        name='Description'
+        name='description'
         label='Description'
-        value={product.Description}
+        value={product.description}
         onChange={inputHandler}
         />
         <br/>
         <br/>
         <TextField
         variant='outlined'
-        label='Price'
-        name='Price'
-        value={product.Price}
+        label='price'
+        name='price'
+        value={product.price}
         onChange={inputHandler}
         />
         <br/>
         <br/>
         <TextField
         variant='outlined'
-        name='Image'
+        name='image'
         label='Image Link'
-        value={product.Image}
+        value={product.image}
         onChange={inputHandler}
         />
         <br/>
