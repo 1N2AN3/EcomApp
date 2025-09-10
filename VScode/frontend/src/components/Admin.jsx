@@ -1,59 +1,56 @@
 import React, { useState } from 'react'
-import UserNavBar from './UserNavBar'
+import './Admin.css'
 import { Link } from 'react-router-dom'
 import { Button, Card, CardContent, CardMedia, Grid, CardActions, Typography } from '@mui/material'
 import axios from 'axios'
 import AdminNvBr from './AdminNvBr'
 
 
+
 const Admin = () => {
     var[product,setproduct]=useState([])
-        axios.get("http://localhost:3005/viewpd")
+        axios.get("http://localhost:3005/view/product")
         .then((res)=>{
             console.log(res.data)
             setproduct(res.data)
         })
     
-            const[enter,setEnter]=useState({Productname2:"",Description2:"",Price2:"",Image2:""})
-            const inputhandler=(e)=>{
-            setEnter({...enter,[e.target.name]:e.target.value})
-            console.log(enter)
-        }
+        const delValue=(id)=>{
+        axios.delete("http://localhost:3005/remove/product/"+ id)
+        .then((res)=>{
+            alert(res.data)
+            window.location.reload()
+        })
+    }
   return (
     <div>
         <AdminNvBr/>
-        <div><br /><br /><br />
-      <Grid container spacing={2}>
-      {product.map((val)=>{
-          return(
-            
-            <Grid key={val._id}  >
-        <Card sx={{ maxWidth: 300 }}>
-      <CardMedia
-        sx={{ height: 300 }}
-        image={val.image}
-        value={enter.Image2}
-        onChange={inputhandler}
-        title="Product page"
-      />
-      <CardContent>
-        <Typography gutterBottom variant="h5" component="div"
-        value={enter.Productname2}
-        onChange={inputhandler}>
-            {val.productname}
-            
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-         {val.description}
-        </Typography>
-      </CardContent>
-      
-    </Card>
-    </Grid>
-    
-        )
-      })}
-      </Grid>
+        <div className='product'><br /><br /><br />
+        <div className="products-items">
+          <div className="product-titles">
+            <p>Image</p>
+            <p>Product Name</p>
+            <p>Description</p>
+            <p>Price</p>
+            <p>Remove</p>
+          </div>
+          <br/>
+          <hr />
+          {product.map((val)=>{
+                    return(
+                      <div>
+                      <div key={val._id}  className='product-titles product-items'>
+                         <img src={val.image} alt=''/>
+                         <p>{val.productname}</p>
+                         <p>{val.description}</p>
+                         <p>{val.price}</p>
+                         <p className='cross'onClick={()=>{delValue(val._id)}}>X</p> 
+                      </div>
+                      <hr />
+                      </div>
+                      )
+                    })}
+        </div>    
     </div>
         
     </div>

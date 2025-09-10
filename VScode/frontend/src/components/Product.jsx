@@ -6,7 +6,7 @@ import { Button, Card, CardContent, CardMedia, Grid, CardActions, Typography } f
 
 const Product = () => {
   var[product,setproduct]=useState([])
-    axios.get("http://localhost:3005/viewpd")
+    axios.get("http://localhost:3005/view/product")
     .then((res)=>{
         console.log(res.data)
         setproduct(res.data)

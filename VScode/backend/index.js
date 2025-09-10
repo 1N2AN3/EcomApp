@@ -60,22 +60,22 @@ app.put("/update/:id",async(req, res)=>{
 })
 
 //prouct api
-app.post("/addpd",async(req, res)=>{
+app.post("/add/product",async(req, res)=>{
     await productModel(req.body).save()
     res.send("Data Added")
 })
 
-app.get("/viewpd",async(req, res)=>{
+app.get("/view/product",async(req, res)=>{
     var newdata=await productModel.find()
     res.send(newdata)
 })
 
-app.delete("/removepd/:id",async(req, res)=>{
+app.delete("/remove/product/:id",async(req, res)=>{
     await productModel.findByIdAndDelete(req.params.id)
     res.send("Data Deleted")
 })
 
-app.put("/updatepd/:id",async(req, res)=>{
+app.put("/update/product/:id",async(req, res)=>{
     await productModel.findByIdAndUpdate(req.params.id,req.body)
     res.send("data updated")
 })

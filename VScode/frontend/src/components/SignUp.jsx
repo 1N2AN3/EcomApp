@@ -37,7 +37,6 @@ const SignUp = () => {
                 <TextField label="Username" variant="outlined" name='Username' value={enter.Username} onChange={inputhandler}/><br /><br />
                 <TextField label="E-Mail Id" variant="outlined" name='Email' value={enter.Email} onChange={inputhandler}/><br /><br />
                 <TextField label="Password" type='password' variant="outlined" name='Password' value={enter.Password} onChange={inputhandler}/><br /><br />
-                <TextField label="Confirm Password" type='password' variant="outlined" name='ConfirmPassword' value={enter.ConfirmPassword} onChange={inputhandler}/><br />
                 <Link to={'/'}><h4>Already Signed in !!!<br/>Login </h4></Link>
                 <Button variant='contained' onClick={addHandler}>Enter</Button>
     

@@ -1,10 +1,9 @@
 const mongoose = require('mongoose')
 
 var schema=mongoose.Schema({
-    Username:String,
-    Email:String,
-    Password:String,
-    ConfirmPassword:String,
+    Username:{ type: String, required: true },
+    Email:{ type: String, required: true },
+    Password:{ type: String, required: true },
     userType: { type: String, enum: ["admin", "user"],default: "user" },
 }
 )

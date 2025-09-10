@@ -1,0 +1,27 @@
+.product{
+    margin-top: 100px;
+}
+.product-titles{
+    display: grid;
+    grid-template-columns: 0.5fr 1fr 1.5fr 1fr 0.5fr;
+    align-items: center;
+    color: rgb(29, 27, 27);
+    font-size: max(1vw,12px);
+
+}
+.product-items{
+    margin: 10px 0px;
+    color: black;
+}
+.product-items img{
+    width: 70px;
+}
+.product hr{
+    height: 1px;
+    background-color: #e2e2e2;
+    border: none;
+}
+.product-items .cross{
+    color: tomato;
+    cursor: pointer;
+}

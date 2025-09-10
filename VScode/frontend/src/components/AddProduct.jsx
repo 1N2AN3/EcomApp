@@ -11,10 +11,11 @@ const AddProduct = () => {
       console.log(product)
   }
   const addHandler=()=>{
-        axios.post("http://localhost:3005/addpd",product)
+        axios.post("http://localhost:3005/add/product",product)
         .then((res)=>{
             alert(res.data)
             console.log(res.data)
+            window.location.reload()
     })
     .catch((err)=>{
       console.log("SignUp Error : ",err)
@@ -27,7 +28,7 @@ const AddProduct = () => {
         <div>
         <AdminNvBr/><br/><br/><br/>
         </div>
-        <label>ADD NEW PRODUCT</label><br/>
+        <label>ADD NEW PRODUCT</label><br/><br />
         
         <TextField
         variant='outlined'
