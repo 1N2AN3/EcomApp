@@ -1,20 +1,25 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './Admin.css'
-import { Link } from 'react-router-dom'
-import { Button, Card, CardContent, CardMedia, Grid, CardActions, Typography } from '@mui/material'
 import axios from 'axios'
 import AdminNvBr from './AdminNvBr'
 
 
 
 const Admin = () => {
-    var[product,setproduct]=useState([])
-        axios.get("http://localhost:3005/view/product")
-        .then((res)=>{
-            console.log(res.data)
-            setproduct(res.data)
-        })
+    const [product, setProduct] = useState([]);
     
+        useEffect(() => {
+          products();
+        }, [])
+    
+        const products = async () => {
+        try {
+          const res = await axios.get('http://localhost:3005/view/product')
+          setProduct(res.data);
+        } catch (err) {
+          console.error('Error fetching cart items:', err)
+        }
+      }
         const delValue=(id)=>{
         axios.delete("http://localhost:3005/remove/product/"+ id)
         .then((res)=>{
@@ -38,8 +43,8 @@ const Admin = () => {
           <hr />
           {product.map((val)=>{
                     return(
-                      <div>
-                      <div key={val._id}  className='product-titles product-items'>
+                      <div key={val._id}>
+                      <div   className='product-titles product-items'>
                          <img src={val.image} alt=''/>
                          <p>{val.productname}</p>
                          <p>{val.description}</p>

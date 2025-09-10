@@ -1,11 +1,7 @@
 import React from 'react'
 import UserNavBar from './UserNavBar'
-import { Image } from '@mui/icons-material'
 import profile_logo from './images/cat.png'
-import { Box, Paper, responsiveFontSizes, Typography } from '@mui/material'
-import { useNavigate } from 'react-router-dom'
-import { blue } from '@mui/material/colors'
-
+import { Box, Paper,  Typography } from '@mui/material'
 
 const Profile = () => {
   const user = JSON.parse(localStorage.getItem('user'))

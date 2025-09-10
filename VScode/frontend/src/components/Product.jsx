@@ -1,31 +1,35 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import UserNavBar from './UserNavBar'
 import axios from 'axios'
 import { Button, Card, CardContent, CardMedia, Grid, CardActions, Typography } from '@mui/material'
 
 
 const Product = () => {
-  var[product,setproduct]=useState([])
-    axios.get("http://localhost:3005/view/product")
-    .then((res)=>{
-        console.log(res.data)
-        setproduct(res.data)
-    })
+  const [product, setProduct] = useState([]);
 
-    const[enter,setEnter]=useState({productname:"",description:"",price:"",image:""})
+    useEffect(() => {
+      fetchCartItems();
+    }, [])
 
-        const inputhandler=(e)=>{
-        setEnter({...enter,[e.target.name]:e.target.value})
-        console.log(enter)
-        }
-          const addHandler=()=>{
-        axios.post("http://localhost:3005/add/cart",enter)
-        .then((res)=>{
-          console.log(enter)
-          console.log(res.data)
-            alert("Added to cart ")
-        })
+    const fetchCartItems = async () => {
+    try {
+      const res = await axios.get('http://localhost:3005/view/product')
+      setProduct(res.data);
+    } catch (err) {
+      console.error('Error fetching cart items:', err)
     }
+  }
+   const addHandler = (val) => {
+  axios.post("http://localhost:3005/add/cart"+ val._id, val)
+  .then((res) => {
+    console.log(val);
+    console.log(res.data);
+    alert("Added to cart ");
+  })
+  .catch(err => {
+    console.error("Error adding to cart:", err);
+  });
+};
 
   return (
     <div>
@@ -40,26 +44,22 @@ const Product = () => {
       <CardMedia
         sx={{ height: 300 }}
         image={val.image}
-        name='image'
-        value={enter.image}
-        onChange={inputhandler}
         title="Product page"
       />
       <CardContent>
-        <Typography gutterBottom variant="h5" component="div" name='productname' value={enter.productname}
-        onChange={inputhandler}>
+        <Typography gutterBottom variant="h5" component="div">
             {val.productname}
             
         </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}name='description' value={enter.description} onChange={inputhandler}>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
          {val.description}
         </Typography><br/>
-        <Typography sx={{color:'red',fontWeight:600}} name='price' value={enter.price} onChange={inputhandler}>
+        <Typography sx={{color:'red',fontWeight:600}}>
           PRICE : ₹ {val.price}
         </Typography>
       </CardContent>
       <CardActions>
-        <Button size="large" onClick={addHandler} >Add to Cart</Button>
+        <Button size="large" onClick={()=>addHandler(val)} >Add to Cart</Button>
       </CardActions>
     </Card>
     </Grid>

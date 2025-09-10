@@ -32,15 +32,15 @@ const Cart = () => {
         <Card sx={{ maxWidth: 300 }}>
       <CardMedia
         sx={{ height: 300 }}
-        image={val.Image}
+        image={val.image}
         title="Cart page"
       />
       <CardContent>
         <Typography gutterBottom variant="h5" component="div">
-            {val.Productname}
+            {val.productname}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-         {val.Description}
+         {val.description}
         </Typography>
       </CardContent>
       <CardActions>

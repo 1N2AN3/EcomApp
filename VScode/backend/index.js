@@ -81,8 +81,8 @@ app.put("/update/product/:id",async(req, res)=>{
 })
 
 //cart api
-app.post("/add/cart",async(req, res)=>{
-    await cartModel(req.body).save()
+app.post("/add/cart:id",async(req, res)=>{
+    await cartModel(req.body).save(req.params.id,req.body)
     res.send("Data Added")
 })
 

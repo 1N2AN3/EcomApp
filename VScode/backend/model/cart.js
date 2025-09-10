@@ -3,7 +3,7 @@ const mongoose = require('mongoose')
 var schema=mongoose.Schema({
     productname:String,
     description:String,
-    price:Number,
+    price:String,
     image:String
 })
 
