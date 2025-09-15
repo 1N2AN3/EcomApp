@@ -8,16 +8,17 @@ import Payment from './components/Payment'
 import SignUp from './components/SignUp'
 import Admin from './components/Admin'
 import AddProduct from './components/AddProduct'
+import UserNavBar from './components/UserNavBar'
 
 
 
 function App() {
-
+      
   return (
-    <>
+    <><UserNavBar/>
     <Routes>
-      <Route path='/' element={<Login />} />
-      <Route path='/product' element={<Product />} />
+      <Route path='/login' element={<Login />} />
+      <Route path='/' element={<Product />} />
       <Route path='/cart' element={<Cart />} />
       <Route path='/payment' element={<Payment/>} />
       <Route path='/profile' element={<Profile />} />

@@ -28,7 +28,7 @@ const Login = () => {
           if (res.data.userType === "admin") {
             navigate("/admin");
           } else {
-            navigate("/product");
+            navigate("/");
           }
         }
       })

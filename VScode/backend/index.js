@@ -6,6 +6,7 @@ var productModel=require("./model/product")
 var cartModel=require("./model/cart")
 var cors = require('cors')
 
+
 //initialising
 const app= express()
 //mid
@@ -15,13 +16,14 @@ app.use(cors())
 
 // login
 app.post("/login", async (req, res) => {
-  try {
-    var user = await userModel.findOne({ Email: req.body.Email })
+  try { 
+    const user = await userModel.findOne({ Email: req.body.Email });
     if (!user) {
-      return res.send({message:"User not found"});
+      return res.send({success:false, message:"User not found"});
     }
-    if (user.Password === req.body.password) {
-       return res.send({
+    if (user.Password === req.body.Password) {
+      return res.send({
+        success:true,
         message: "Logged in successfully",
         userType: user.userType,
         name: user.Username,       
@@ -29,20 +31,27 @@ app.post("/login", async (req, res) => {
         userId: user._id
       });
     } else {
-      return res.send({message:"Invalid credentials"});
+      return res.send({success:false,message:"Invalid credentials"});
     }
   } catch (error) {
     console.log(error);
-    return res.send({message:"An error occurred"});
+    return res.send({success:false,message:"An error occurred"});
   }
 })
-
 //User api
 // to create signup data
 app.post("/signup", async (req, res) => {
   try {
+    const exist = await userModel.findOne({ Email: req.body.Email })
+    const usernameexist =await userModel.findOne({Username: req.body.Username})
+    if(usernameexist){
+      return res.json({success:false,message:"username already exist"})
+    }
+    if(exist){
+      return res.json({success:false,message:"Email already exist"})
+    }
     await userModel(req.body).save();
-    res.send({message:"Signed up successful!!"});
+    res.send({success:true,message:"Signed up successful!!"});
   } catch (error) {
     console.log(error);
   }

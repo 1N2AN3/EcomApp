@@ -20,7 +20,22 @@ const SignUp = () => {
         .then((res)=>{
             alert(res.data.message)
             console.log(res.data.message)
-            navigate("/")
+            if (!enter.Username || !enter.Email || !enter.Password || !enter.ConfirmPassword) {
+           return alert("All fields are required");
+            }
+
+           if (enter.Password.length < 8) {
+          return alert("Password must be at least 8 characters");
+          }
+
+          if (enter.Password !== enter.ConfirmPassword) {
+          return alert("Passwords do not match");
+            }
+
+            if(res.data.success ===true){
+                  navigate("/login")
+            }
+            
         })
         .catch((err)=>{
           console.log("SignUp Error : ",err)
@@ -37,7 +52,7 @@ const SignUp = () => {
                 <TextField label="Username" variant="outlined" name='Username' value={enter.Username} onChange={inputhandler}/><br /><br />
                 <TextField label="E-Mail Id" variant="outlined" name='Email' value={enter.Email} onChange={inputhandler}/><br /><br />
                 <TextField label="Password" type='password' variant="outlined" name='Password' value={enter.Password} onChange={inputhandler}/><br /><br />
-                <Link to={'/'}><h4>Already Signed in !!!<br/>Login </h4></Link>
+                <Link to={'/login'}><h4>Already Signed in !!!<br/>Login </h4></Link>
                 <Button variant='contained' onClick={addHandler}>Enter</Button>
     
      </form>

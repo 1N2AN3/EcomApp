@@ -8,10 +8,10 @@ const Product = () => {
   const [product, setProduct] = useState([]);
 
     useEffect(() => {
-      fetchCartItems();
+      fetchProductItems();
     }, [])
 
-    const fetchCartItems = async () => {
+    const fetchProductItems = async () => {
     try {
       const res = await axios.get('http://localhost:3005/view/product')
       setProduct(res.data);

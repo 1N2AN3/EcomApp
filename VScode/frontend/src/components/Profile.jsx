@@ -1,12 +1,13 @@
 import React from 'react'
 import UserNavBar from './UserNavBar'
+import { Box, Paper, Typography } from '@mui/material'
 import profile_logo from './images/cat.png'
-import { Box, Paper,  Typography } from '@mui/material'
+
 
 const Profile = () => {
-  const user = JSON.parse(localStorage.getItem('user'))
+   const user = JSON.parse(localStorage.getItem('user'))
   return (
-
+    
     <div>
       <UserNavBar/><br/><br/><br/>
       <Box sx={{ padding: 3 }}>
@@ -29,6 +30,7 @@ const Profile = () => {
       </Box>
 
     </div>
+    
   )
 }
 

@@ -1,16 +1,25 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import UserNavBar from './UserNavBar'
 import axios from 'axios'
 import { Button, Card, CardActions, CardContent, CardMedia, Grid, Typography } from '@mui/material'
 
 
 const Cart = () => {
-   var[cartpd,setcartpd]=useState([])
-      axios.get("http://localhost:3005/view/cart")
-      .then((res)=>{
-          console.log(res.data)
-          setcartpd(res.data)
-      })
+
+  const [cart, setCart] = useState([]);
+
+    useEffect(() => {
+         fetchCartItems();
+       }, [])
+   
+       const fetchCartItems = async () => {
+       try {
+         const res = await axios.get('http://localhost:3005/view/cart')
+         setCart(res.data);
+       } catch (err) {
+         console.error('Error fetching cart items:', err)
+       }
+     }
 
 
       const delValue=(id)=>{
@@ -25,7 +34,7 @@ const Cart = () => {
     <div>
       <UserNavBar/>
       <Grid  container spacing={2}>
-      {cartpd.map((val)=>{
+      {cart.map((val)=>{
           return(
             
             <Grid key={val._id}>
