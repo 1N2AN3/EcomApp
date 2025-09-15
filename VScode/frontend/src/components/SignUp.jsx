@@ -18,22 +18,12 @@ const SignUp = () => {
     const addHandler=()=>{
         axios.post("http://localhost:3005/signup",enter)
         .then((res)=>{
-            alert(res.data.message)
-            console.log(res.data.message)
-            if (!enter.Username || !enter.Email || !enter.Password || !enter.ConfirmPassword) {
-           return alert("All fields are required");
-            }
-
-           if (enter.Password.length < 8) {
-          return alert("Password must be at least 8 characters");
-          }
-
-          if (enter.Password !== enter.ConfirmPassword) {
-          return alert("Passwords do not match");
-            }
-
+            
+            
             if(res.data.success ===true){
                   navigate("/login")
+                  console.log(res.data.message)
+                  alert(res.data.message)
             }
             
         })

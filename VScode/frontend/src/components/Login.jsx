@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
 const Login = () => {
-  const [input, setInput] = useState({ Email: "", password: "" })
+  const [input, setInput] = useState({ Email: "", Password: "" })
   const navigate = useNavigate()
 
   const inputHandler = (e) => {
@@ -51,13 +51,13 @@ const Login = () => {
       /><br /><br />
 
       <TextField
-        variant='outlined'
-        label="Password"
-        name="password"
-        type="password"
-        value={input.password}
-        onChange={inputHandler}
-      /><br /><br />
+  variant='outlined'
+  label="Password"
+  name="Password"
+  type="password"
+  value={input.Password}
+  onChange={inputHandler}
+/><br /><br />
         <Link to={'/signup'}><h4>Not Signed in ??? </h4></Link><br/>
       <Button variant='contained' onClick={loginHandler}>Login</Button>
      

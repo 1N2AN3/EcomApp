@@ -11,7 +11,14 @@ const AdminNvBr = () => {
                 <Link to={'/admin/addnewproduct'}><Button variant='contained'>ADD PRODUCT</Button></Link>&nbsp;&nbsp;
                 <Link to={''}><Button variant='contained'></Button></Link>&nbsp;&nbsp;
                 
-                <Link to={'/'}><Button  variant='contained'color='error'>LOG OUT</Button></Link>&nbsp;&nbsp;
+                <Button
+                onClick={() => {
+                localStorage.clear()
+                window.location.href = "/"}}
+                variant='contained'color='error'
+                >
+              LOG OUT
+              </Button>&nbsp;&nbsp;
             </Toolbar>
         </AppBar></div>
   )

@@ -9,7 +9,7 @@ const Profile = () => {
   return (
     
     <div>
-      <UserNavBar/><br/><br/><br/>
+      <UserNavBar/>
       <Box sx={{ padding: 3 }}>
         <Paper elevation={3} sx={{ padding: 2, maxWidth: 500, margin: 'auto' }}>
               <div className="profile-photo-container">

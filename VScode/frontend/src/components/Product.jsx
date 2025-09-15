@@ -34,7 +34,7 @@ const Product = () => {
   return (
     <div>
       <UserNavBar/>
-      <div><br /><br /><br />
+      <div>
       <Grid container spacing={2}>
       {product.map((val)=>{
           return(

@@ -30,7 +30,7 @@ const Admin = () => {
   return (
     <div>
         <AdminNvBr/>
-        <div className='product'><br /><br /><br />
+        <div className='product'>
         <div className="products-items">
           <div className="product-titles">
             <p>Image</p>
