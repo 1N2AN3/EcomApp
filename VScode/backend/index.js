@@ -3,7 +3,7 @@ const express=require("express")
 require("./connection")
 var userModel=require("./model/user")
 var productModel=require("./model/product")
-var cartModel=require("./model/cart")
+
 var cors = require('cors')
 
 
@@ -90,25 +90,77 @@ app.put("/update/product/:id",async(req, res)=>{
 })
 
 //cart api
-app.post("/add/cart:id",async(req, res)=>{
-    await cartModel(req.body).save(req.params.id,req.body)
-    res.send("Data Added")
+app.post("/add/cart/:userId", async (req, res) => {
+  try {
+    const { productId, quantity } = req.body;
+
+    // find the user
+    const user = await userModel.findById(req.params.userId);
+    if (!user) return res.status(404).send("User not found");
+
+    // check if product already exists in cart
+    const existingItem = user.cartData.find(
+      (item) => item.product.toString() === productId
+    );
+
+    const qty = Number(quantity) || 1;
+
+if (existingItem) {
+  existingItem.quantity += qty;
+} else {
+  user.cartData.push({ product: productId, quantity: qty });
+}
+
+    await user.save();
+    res.json({ success: true, message: "Product added to cart", cart: user.cartData });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error adding product to cart");
+  }
 })
 
-app.get("/view/cart",async(req, res)=>{
-    var newdata=await cartModel.find()
-    res.send(newdata)
+
+app.get("/view/cart/:userId", async (req, res) => {
+  try {
+    const user = await userModel
+      .findById(req.params.userId)
+      .populate("cartData.product")
+      if (!user) return res.status(404).json({ success: false, message: "User not found" });
+
+    res.json({ success: true, cart: user.cartData });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error fetching cart");
+  }
 })
 
-app.delete("/remove/cart/:id",async(req, res)=>{
-    await cartModel.findByIdAndDelete(req.params.id)
-    res.send("Data Deleted")
-})
+// remove from cart
+app.delete("/remove/cart/:userId/:productId", async (req, res) => {
+  try {
+    const { userId, productId } = req.params;
+    const user = await userModel.findById(userId);
+    if (!user) return res.status(404).send("User not found");
 
-app.put("/update/cart/:id",async(req, res)=>{
-    await cartModel.findByIdAndUpdate(req.params.id,req.body)
-    res.send("data updated")
-})
+    user.cartData = user.cartData.filter(
+      (item) => item.product.toString() !== productId
+    );
+
+    await user.save();
+    const updatedUser = await userModel
+      .findById(userId)
+      .populate("cartData.product");
+
+    res.json({
+      success: true,
+      message: "Product removed from cart",
+      cart: updatedUser.cartData,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error removing product from cart");
+  }
+});
+
 
 
 //port setting

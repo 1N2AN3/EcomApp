@@ -9,13 +9,15 @@ import SignUp from './components/SignUp'
 import Admin from './components/Admin'
 import AddProduct from './components/AddProduct'
 import UserNavBar from './components/UserNavBar'
+import UpdateProduct from './components/UpdateProduct'
+import Orders from './components/Orders'
 
 
 
 function App() {
       
   return (
-    <><UserNavBar/><br /><br /><br />
+    <><br /><br /><br />
     <Routes>
       <Route path='/login' element={<Login />} />
       <Route path='/' element={<Product />} />
@@ -25,7 +27,8 @@ function App() {
       <Route path='/admin' element={<Admin />} />
       <Route path='/signup' element={<SignUp />} />
       <Route path='/admin/addnewproduct' element={<AddProduct />} />
-      
+      <Route path='/admin/updateproduct' element={<UpdateProduct />} />
+      <Route path='/orders' element={<Orders />} />
     </Routes>
       
     </>

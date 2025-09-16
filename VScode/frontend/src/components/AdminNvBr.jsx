@@ -9,7 +9,7 @@ const AdminNvBr = () => {
                 <h3>Flibcard</h3>&nbsp;&nbsp;
                 <Link to={'/admin'}><Button variant='contained'>Products</Button></Link>&nbsp;&nbsp;
                 <Link to={'/admin/addnewproduct'}><Button variant='contained'>ADD PRODUCT</Button></Link>&nbsp;&nbsp;
-                <Link to={''}><Button variant='contained'></Button></Link>&nbsp;&nbsp;
+                <Link to={'/admin/updateproduct'}><Button variant='contained'>UPDATE PRODUCT</Button></Link>&nbsp;&nbsp;
                 
                 <Button
                 onClick={() => {

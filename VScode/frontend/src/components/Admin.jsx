@@ -33,6 +33,7 @@ const Admin = () => {
         <div className='product'>
         <div className="products-items">
           <div className="product-titles">
+            <p>Product Id</p>
             <p>Image</p>
             <p>Product Name</p>
             <p>Description</p>
@@ -45,6 +46,7 @@ const Admin = () => {
                     return(
                       <div key={val._id}>
                       <div   className='product-titles product-items'>
+                        <p>{val._id}</p>
                          <img src={val.image} alt=''/>
                          <p>{val.productname}</p>
                          <p>{val.description}</p>

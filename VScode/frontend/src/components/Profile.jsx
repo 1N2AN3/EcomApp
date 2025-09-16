@@ -1,7 +1,7 @@
 import React from 'react'
 import UserNavBar from './UserNavBar'
 import { Box, Paper, Typography } from '@mui/material'
-import profile_logo from './images/cat.png'
+import profile_logo from './images/pic.png'
 
 
 const Profile = () => {

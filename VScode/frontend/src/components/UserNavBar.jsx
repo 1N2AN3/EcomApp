@@ -1,45 +1,55 @@
-import { AppBar, Box, Button, Toolbar } from '@mui/material'
-import React from 'react'
-import { Link } from 'react-router-dom'
-
+import { AppBar, Box, Button, Toolbar, Typography } from '@mui/material';
+import React from 'react';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
+import AccountCircleIcon from '@mui/icons-material/AccountCircle'
+import { Link, useNavigate } from 'react-router-dom'
+import profile_logo from './images/pic.png'
+import Avatar from '@mui/material/Avatar';
 
 const UserNavBar = () => {
-     const user = JSON.parse(localStorage.getItem('user'))
+  const user = JSON.parse(localStorage.getItem('user'));
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate('/login');
+  };
+
   return (
     <div>
-        
-        <AppBar position="fixed">
-            <Toolbar>
-                <h3>Flibcard</h3>&nbsp;&nbsp;
-                <Box sx={{ display: 'flex', gap: 1,alignContent:"baseline" }}>
-                <Link to={'/'}><Button variant='contained'>Products</Button></Link>&nbsp;&nbsp;
-                <Link to={'/cart'}><Button variant='contained'>Cart</Button></Link>&nbsp;&nbsp;
-                &nbsp;&nbsp;
-                    {user ? (
-                    <>
-                     <Link to={'/profile'}>
-                      <Button variant='contained'>Profile</Button>
-                      </Link>&nbsp;
-                        <Button
-                          onClick={() => {
-                                localStorage.clear()
-                                window.location.href = "/"}}
-                        variant='contained'color='error'
-                        >
-                        LOG OUT
-                        </Button>
-                        </>
-                        ) : (
-                        <Link to='/login'>
-                        <Button variant='contained' color='error'>Login</Button>
-                        </Link>
-                          )}
+      <AppBar position="fixed">
+        <Toolbar>
+          <Typography variant="h5" sx={{ flexGrow: 2 }}>
+            Flipcard
+          </Typography>
 
-                  </Box>
-            </Toolbar>
-        </AppBar>
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <Link to="/"><Button variant="contained">Products</Button></Link>
+            <Link to="/cart"><Button variant="contained"><ShoppingCartIcon/></Button></Link>
+            <Link to="/orders"><Button variant="contained">Orders</Button></Link>
+
+            {user ? (
+              <>
+                <Typography variant="body1" sx={{ mx: 2 }}>
+                  Hi, {user.name}
+                </Typography>
+                <Link to="/profile">
+                  <Avatar alt="Remy Sharp" src={profile_logo} />
+                </Link>
+                <Button onClick={handleLogout} variant="contained" color="error">
+                  LOG OUT
+                </Button>
+              </>
+            ) : (
+              <Link to="/login">
+                <Button variant="contained" color="error">Login</Button>
+              </Link>
+            )}
+          </Box>
+        </Toolbar>
+      </AppBar>
     </div>
-  )
-}
+  );
+};
 
-export default UserNavBar
+export default UserNavBar;
