@@ -159,7 +159,102 @@ app.delete("/remove/cart/:userId/:productId", async (req, res) => {
     console.error(err);
     res.status(500).send("Error removing product from cart");
   }
-});
+})
+
+//order
+// Place Order API
+app.post("/place-order/:userId", async (req, res) => {
+  try {
+    const user = await userModel.findById(req.params.userId).populate("cartData.product");
+    if (!user) return res.status(404).send("User not found");
+
+    if (user.cartData.length === 0) {
+      return res.json({ success: false, message: "Cart is empty" });
+    }
+    user.orderdata.push(...user.cartData.map(item => ({
+      product: item.product._id,
+      quantity: item.quantity
+    })))
+    user.cartData = []
+    await user.save()
+
+    res.json({ success: true, message: "Order placed successfully", orders: user.orderdata })
+  } catch (err) {
+    console.error(err)
+    res.status(500).send("Error placing order")
+  }
+})
+// View Orders API
+app.get("/view/orders/:userId", async (req, res) => {
+  try {
+    const user = await userModel
+      .findById(req.params.userId)
+      .populate("orderdata.product");
+    if (!user) return res.status(404).json({ success: false, message: "User not found" });
+
+    res.json({ success: true, orders: user.orderdata });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error fetching orders");
+  }
+})
+// Update Order Status API
+app.put("/update-order/:userId/:orderId", async (req, res) => {
+  try {
+    const { userId, orderId } = req.params;
+    const { status } = req.body;
+
+    // validate
+    if (!["Out For Delivery", "Completed"].includes(status)) {
+      return res.status(400).json({ success: false, message: "Invalid status" });
+    }
+
+    const user = await userModel.findOneAndUpdate(
+      { _id: userId, "orderdata._id": orderId },
+      { $set: { "orderdata.$.status": status } },
+      { new: true }
+    ).populate("orderdata.product");
+
+    if (!user) return res.status(404).json({ success: false, message: "User or Order not found" });
+
+    res.json({ success: true, message: "Order status updated", orders: user.orderdata });
+  } catch (err) {
+    console.error("Error updating order status:", err);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+})
+// View All Orders (Admin)
+app.get("/admin/orders", async (req, res) => {
+  try {
+    const users = await userModel
+      .find()
+      .populate("orderdata.product")
+      .select("Username Email orderdata");
+
+    // Flatten orders with user info
+    const allOrders = [];
+    users.forEach(user => {
+      user.orderdata.forEach(order => {
+        allOrders.push({
+          orderId: order._id,
+          product: order.product,
+          quantity: order.quantity,
+          status: order.status,
+          userId: user._id,
+          username: user.Username,
+          email: user.Email
+        });
+      });
+    });
+
+    res.json({ success: true, orders: allOrders });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Error fetching all orders" });
+  }
+})
+
+
 
 
 

@@ -14,7 +14,7 @@ import UserNavBar from './UserNavBar';
 import axios from 'axios';
 
 const Orders = () => {
-  const [cart, setCart] = useState([]);
+  const [orders, setOrders] = useState([]);
 
   useEffect(() => {
     fetchOrders();
@@ -25,10 +25,9 @@ const Orders = () => {
       const user = JSON.parse(localStorage.getItem('user'));
       const userId = user?.userId;
       if (!userId) return;
-
-      const res = await axios.get(`http://localhost:3005/view/cart/${userId}`);
+      const res = await axios.get(`http://localhost:3005/view/orders/${userId}`);
       if (res.data.success) {
-        setCart(Array.isArray(res.data.cart) ? res.data.cart : []);
+        setOrders(Array.isArray(res.data.orders) ? res.data.orders : []);
       }
     } catch (err) {
       console.error('Error fetching orders:', err);
@@ -36,7 +35,7 @@ const Orders = () => {
   };
 
   const calculateTotal = () => {
-    return cart.reduce((total, val) => {
+    return orders.reduce((total, val) => {
       if (!val.product) return total;
       return total + val.product.price * val.quantity;
     }, 0);
@@ -51,19 +50,24 @@ const Orders = () => {
             Your Orders 🧾
           </Typography>
 
-          {cart.length === 0 ? (
+          {orders.length === 0 ? (
             <Typography variant="body1" sx={{ mt: 2 }}>
               No recent orders.
             </Typography>
           ) : (
             <>
               <List>
-                {cart.filter(val => val.product !== null).map((val) => (
+                {orders.filter(val => val.product !== null).map((val) => (
                   <ListItem key={val.product._id}>
                     <ListItemText
                       primary={`${val.product.productname} (x${val.quantity})`}
                       secondary={`₹${val.product.price} × ${val.quantity} = ₹${val.product.price * val.quantity}`}
                     />
+                    <>
+              <br />
+              <strong>Status:</strong> {val.status}
+            
+            </>
                   </ListItem>
                 ))}
               </List>

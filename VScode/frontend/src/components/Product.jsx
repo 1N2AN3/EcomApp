@@ -35,7 +35,7 @@ const Product = () => {
       const res = await axios.post(`http://localhost:3005/add/cart/${userId}`, {
         productId: val._id,
         quantity: 1,
-      });
+      })
       alert(res.data.message || "Added to cart");
     } catch (err) {
       console.error("Error adding to cart:", err);

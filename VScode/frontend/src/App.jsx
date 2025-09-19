@@ -11,6 +11,7 @@ import AddProduct from './components/AddProduct'
 import UserNavBar from './components/UserNavBar'
 import UpdateProduct from './components/UpdateProduct'
 import Orders from './components/Orders'
+import Orderadmin from './components/Orderadmin'
 
 
 
@@ -29,6 +30,7 @@ function App() {
       <Route path='/admin/addnewproduct' element={<AddProduct />} />
       <Route path='/admin/updateproduct' element={<UpdateProduct />} />
       <Route path='/orders' element={<Orders />} />
+      <Route path='/ordersadmin' element={<Orderadmin />} />
     </Routes>
       
     </>

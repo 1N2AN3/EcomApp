@@ -5,9 +5,27 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
 const Payment = () => {
-  const [upiId, setUpiId] = useState('');
-  const [cart, setCart] = useState([]);
-  const navigate = useNavigate();
+  const [upiId, setUpiId] = useState('')
+  const [cart, setCart] = useState([])
+  const navigate = useNavigate()
+
+  const placeOrder = async () => {
+  try {
+    const user = JSON.parse(localStorage.getItem('user'))
+    const userId = user?.userId
+
+    const res = await axios.post(`http://localhost:3005/place-order/${userId}`)
+    if (res.data.success) {
+      alert("Order placed successfully!")
+      navigate('/orders')
+    } else {
+      alert(res.data.message || "Failed to place order")
+    }
+  } catch (err) {
+    console.error("Error placing order:", err)
+    alert("Something went wrong!")
+  }
+}
 
   useEffect(() => {
     fetchCartItems();
@@ -33,7 +51,7 @@ const Payment = () => {
       console.error('Error fetching cart items:', err);
       setCart([]);
     }
-  };
+  }
 
   const calculateTotal = () => {
     return cart.reduce((total, val) => {
@@ -48,6 +66,7 @@ const Payment = () => {
   };
 
   const handleUpiPayment = () => {
+    
     if (!upiId) {
       alert('Please enter a UPI ID.');
       return;
@@ -58,12 +77,12 @@ const Payment = () => {
     }
     alert(`Payment of ₹${calculateTotal()} successful using UPI ID: ${upiId}`);
     navigate('/orders');
-  };
+  }
 
   const handlePayOnDelivery = () => {
-    alert(`Order placed successfully! Please pay ₹${calculateTotal()} on delivery.`);
-    navigate('/orders')
-  };
+  alert(`Order placed successfully! Please pay ₹${calculateTotal()} on delivery.`)
+  placeOrder()
+}
 
   return (
     <div>
