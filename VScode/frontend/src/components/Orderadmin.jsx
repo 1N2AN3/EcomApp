@@ -64,8 +64,11 @@ const AdminOrders = () => {
             >
               <ListItemText
                 primary={`${order.product?.productname || "Unknown Product"} (x${order.quantity})`}
-                secondary={`User: ${order.username} (${order.email}) | Status: ${order.status}`}
-              />
+                secondary={<>
+                    User: {order.username} ({order.email}) <br />
+                    Status: {order.status} <br />
+                    Address: {order.address} <br />
+                    Phone: {order.phone} </> }/>
               <Box display="flex" gap={2} mt={1}>
                 <Select
                   value={order.status}

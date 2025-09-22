@@ -165,25 +165,31 @@ app.delete("/remove/cart/:userId/:productId", async (req, res) => {
 // Place Order API
 app.post("/place-order/:userId", async (req, res) => {
   try {
+    const { address, phone } = req.body;
     const user = await userModel.findById(req.params.userId).populate("cartData.product");
     if (!user) return res.status(404).send("User not found");
 
     if (user.cartData.length === 0) {
       return res.json({ success: false, message: "Cart is empty" });
     }
+
     user.orderdata.push(...user.cartData.map(item => ({
       product: item.product._id,
-      quantity: item.quantity
-    })))
-    user.cartData = []
-    await user.save()
+      quantity: item.quantity,
+      address: address || "No address provided",
+      phone: phone || "No phone provided"
+    })));
 
-    res.json({ success: true, message: "Order placed successfully", orders: user.orderdata })
+    user.cartData = [];
+    await user.save();
+
+    res.json({ success: true, message: "Order placed successfully", orders: user.orderdata });
   } catch (err) {
-    console.error(err)
-    res.status(500).send("Error placing order")
+    console.error(err);
+    res.status(500).send("Error placing order");
   }
 })
+
 // View Orders API
 app.get("/view/orders/:userId", async (req, res) => {
   try {
@@ -204,10 +210,10 @@ app.put("/update-order/:userId/:orderId", async (req, res) => {
     const { userId, orderId } = req.params;
     const { status } = req.body;
 
-    // validate
-    if (!["Out For Delivery", "Completed"].includes(status)) {
-      return res.status(400).json({ success: false, message: "Invalid status" });
-    }
+if (!["Pending", "Out For Delivery", "Completed", "Cancelled"].includes(status)) {
+  return res.status(400).json({ success: false, message: "Invalid status" });
+}
+
 
     const user = await userModel.findOneAndUpdate(
       { _id: userId, "orderdata._id": orderId },
@@ -223,7 +229,9 @@ app.put("/update-order/:userId/:orderId", async (req, res) => {
     res.status(500).json({ success: false, message: "Server error" });
   }
 })
+
 // View All Orders (Admin)
+
 app.get("/admin/orders", async (req, res) => {
   try {
     const users = await userModel
@@ -242,8 +250,11 @@ app.get("/admin/orders", async (req, res) => {
           status: order.status,
           userId: user._id,
           username: user.Username,
-          email: user.Email
+          email: user.Email,
+          address: order.address,
+          phone: order.phone
         });
+
       });
     });
 
@@ -251,6 +262,32 @@ app.get("/admin/orders", async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ success: false, message: "Error fetching all orders" });
+  }
+})
+
+app.delete("/remove/order/:userId/:productId", async (req, res) => {
+  try {
+    const { userId, productId } = req.params;
+    const user = await userModel.findById(userId);
+    if (!user) return res.status(404).send("User not found");
+
+    user.orderdata = user.orderdata.filter(
+      (item) => item.product.toString() !== productId
+    );
+
+    await user.save();
+    const updatedUser = await userModel
+      .findById(userId)
+      .populate("cartData.product");
+
+    res.json({
+  success: true,
+  message: "Product removed from order",
+  orders: updatedUser.orderdata,
+});
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error removing product from cart");
   }
 })
 

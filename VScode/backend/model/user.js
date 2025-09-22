@@ -6,17 +6,21 @@ const CartItemSchema = new mongoose.Schema(
     quantity: { type: Number, default: 1, min: 1 },
   },
   { _id: false }
-);
+)
 
 const OrdersSchema = new mongoose.Schema(
   {
     product: { type: mongoose.Schema.Types.ObjectId, ref: 'product', required: true },
     quantity: { type: Number, default: 1, min: 1 },
-    status: { type: String, enum: ["Pending", "Out For Delivery", "Completed", "Cancelled"], default: "Pending" }
-
-  },
-  { _id: false }
-);
+    status: { 
+      type: String, 
+      enum: ["Pending", "Out For Delivery", "Completed", "Cancelled"], 
+      default: "Pending" 
+    },
+    address: { type: String, required: true },
+    phone: { type: String, required: true }
+  }
+)
 
 
 var schema = mongoose.Schema({
@@ -26,7 +30,7 @@ var schema = mongoose.Schema({
     cartData: [CartItemSchema],
     orderdata:[OrdersSchema],
     userType: { type: String, enum: ["admin", "user"], default: "user" },
-});
+})
 
 var user = mongoose.model("user", schema)
 module.exports = user

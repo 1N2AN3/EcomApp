@@ -18,7 +18,34 @@ const Orders = () => {
 
   useEffect(() => {
     fetchOrders();
-  }, []);
+  }, [])
+
+  const delValue = async (productId) => {
+  try {
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userId = user?.userId;
+
+    if (!userId) {
+      alert("Please login first!");
+      navigate('/login');
+      return;
+    }
+
+    const res = await axios.delete(
+      `http://localhost:3005/remove/order/${userId}/${productId}`
+    );
+
+    if (res.data.success) {
+      alert(res.data.message);
+      setOrders(Array.isArray(res.data.orders) ? res.data.orders : []);
+    } else {
+      alert("Something went wrong while removing the item.");
+    }
+    window.location.reload()
+  } catch (err) {
+    console.error("Error deleting order item:", err);
+  }
+}
 
   const fetchOrders = async () => {
     try {
@@ -66,8 +93,7 @@ const Orders = () => {
                     <>
               <br />
               <strong>Status:</strong> {val.status}
-            
-            </>
+            </>&nbsp;&nbsp;&nbsp;&nbsp;<p style={{color: 'red',cursor: 'pointer'}} onClick={()=>{delValue(val.product._id)}}>Cancel</p> 
                   </ListItem>
                 ))}
               </List>
