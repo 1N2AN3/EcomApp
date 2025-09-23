@@ -2,14 +2,15 @@ import React from 'react'
 import UserNavBar from './UserNavBar'
 import { Box, Paper, Typography } from '@mui/material'
 import profile_logo from './images/pic.png'
+import AdminNvBr from './AdminNvBr'
 
 
 const Profile = () => {
    const user = JSON.parse(localStorage.getItem('user'))
   return (
     
-    <div>
-      <UserNavBar/>
+    <div>{user.userType =='user' ? (<UserNavBar/>) : (<AdminNvBr/>) }
+      
       <Box sx={{ padding: 3 }}>
         <Paper elevation={3} sx={{ padding: 2, maxWidth: 500, margin: 'auto' }}>
               <div className="profile-photo-container">

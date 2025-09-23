@@ -17,16 +17,16 @@ const UserNavBar = () => {
 
   return (
     <div>
-      <AppBar position="fixed">
+      <AppBar sx={{bgcolor:'#000000ff'}} position="fixed">
         <Toolbar>
           <Typography variant="h5" sx={{ flexGrow: 2 }}>
             Flipcard
           </Typography>
 
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <Link to="/"><Button variant="contained">Products</Button></Link>
-            <Link to="/cart"><Button variant="contained"><ShoppingCartIcon/></Button></Link>
-            <Link to="/orders"><Button variant="contained">Orders</Button></Link>
+            <Link to="/"><Button sx={{bgcolor:'#4d4545ff'}} variant="contained">Products</Button></Link>
+            <Link to="/cart"><Button sx={{bgcolor:'#4d4545ff'}} variant="contained"><ShoppingCartIcon/></Button></Link>
+            <Link to="/orders"><Button sx={{bgcolor:'#4d4545ff'}} variant="contained">Orders</Button></Link>
 
             {user ? (
               <>
@@ -36,13 +36,13 @@ const UserNavBar = () => {
                 <Link to="/profile">
                   <Avatar alt="Remy Sharp" src={profile_logo} />
                 </Link>
-                <Button onClick={handleLogout} variant="contained" color="error">
+                <Button sx={{bgcolor:'#f34646ff'}} onClick={handleLogout} variant="contained">
                   LOG OUT
                 </Button>
               </>
             ) : (
               <Link to="/login">
-                <Button variant="contained" color="error">Login</Button>
+                <Button sx={{bgcolor:'#e95151ff'}} variant="contained" >Login</Button>
               </Link>
             )}
           </Box>

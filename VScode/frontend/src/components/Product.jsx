@@ -48,8 +48,8 @@ const Product = () => {
       <UserNavBar />
       <Grid container spacing={2} sx={{ marginTop: 8, padding: 2 }}>
         {product.map((val) => (
-          <Grid key={val._id}>
-            <Card sx={{ maxWidth: 300 }}>
+          <Grid item xs={12} sm={6} md={4} lg={3} key={val._id}>
+            <Card  sx={{ maxWidth: 300,margin: 'auto' }}>
               <CardMedia
                 sx={{ height: 300 }}
                 image={val.image}
